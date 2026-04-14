@@ -1,0 +1,9 @@
+{
+  "name": "prediction-arrow-arena",
+  "version": "1.0.0",
+  "description": "2D online game with authoritative server, client-side prediction and resimulation.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

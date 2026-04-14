@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Arrow Arena</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="intro">
+        <p class="eyebrow">Клиент + сервер + rollback</p>
+        <h1>Arrow Arena</h1>
+        <p class="lead">
+          Каждый игрок управляет своей стрелкой в виде сверху и может двигаться по всей арене.
+          Локальный клиент мгновенно применяет ввод, а после снапшота сервера откатывается к
+          авторитетному состоянию и переигрывает неподтвержденные инпуты.
+        </p>
+        <div class="controls-card">
+          <div class="stat-grid">
+            <div>
+              <span class="label">Статус</span>
+              <strong id="connectionState">Подключение...</strong>
+            </div>
+            <div>
+              <span class="label">Игроков</span>
+              <strong id="playerCount">0</strong>
+            </div>
+            <div>
+              <span class="label">RTT</span>
+              <strong id="rttValue">-</strong>
+            </div>
+            <div>
+              <span class="label">Rollback</span>
+              <strong id="rollbackValue">0 px</strong>
+            </div>
+          </div>
+          <label class="slider-row" for="latencyRange">
+            <span>Эмуляция one-way задержки</span>
+            <strong id="latencyValue">0 ms</strong>
+          </label>
+          <input id="latencyRange" type="range" min="0" max="300" step="10" value="0" />
+          <div class="option-row">
+            <label class="checkbox-row" for="predictionToggle">
+              <input id="predictionToggle" type="checkbox" checked />
+              <span>Client-side prediction</span>
+            </label>
+            <strong id="predictionState">On</strong>
+          </div>
+          <div class="option-row">
+            <label class="checkbox-row" for="interpolationToggle">
+              <input id="interpolationToggle" type="checkbox" checked />
+              <span>Remote interpolation</span>
+            </label>
+            <strong id="interpolationState">On</strong>
+          </div>
+          <p class="hint">
+            Управление: <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> или стрелки.
+            Полупрозрачная стрелка показывает последнее авторитетное положение локального игрока с
+            сервера.
+          </p>
+        </div>
+      </section>
+
+      <section class="game-shell">
+        <canvas id="game" width="960" height="540"></canvas>
+        <div class="mobile-controls" aria-label="Touch controls">
+          <p class="mobile-label">Touch controls</p>
+          <div class="control-grid">
+            <button type="button" class="control-button control-up" data-control="up" aria-label="Move up">↑</button>
+            <button type="button" class="control-button control-left" data-control="left" aria-label="Move left">←</button>
+            <button type="button" class="control-button control-right" data-control="right" aria-label="Move right">→</button>
+            <button type="button" class="control-button control-down" data-control="down" aria-label="Move down">↓</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/client.js"></script>
+  </body>
+</html>
